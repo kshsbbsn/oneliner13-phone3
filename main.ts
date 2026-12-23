@@ -5,6 +5,10 @@ import { dirname } from "node:path";
 const entry =
   "I'm at 3%, my brightness is a rumor, Maps is guessing, and if I die, blame the group chat's 47 photos of someone's lunch.";
 
+// Gate guard: one sentence, and the 3% battery must be named in the line.
+if (!entry.includes("3%") || entry.includes("\n")) {
+  throw new Error("Entry must be one line naming the 3% battery.");
+}
 if (entry.length < 1 || entry.length > 140) {
   throw new Error(`Entry must be 1-140 characters, got ${entry.length}.`);
 }
